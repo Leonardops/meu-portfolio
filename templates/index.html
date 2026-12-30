@@ -9,20 +9,14 @@
 </head>
 
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <span class="logo"></span>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </div>
-    </nav>
+
 
     <header id="home" class="hero">
+        <span class="luz luz-1"></span>
+        <span class="luz luz-2"></span>
         <h1>Leonardo Pires</h1>
-        <p>Desenvolvedor Full Stack Júnior | Criando soluções com IA</p>
+        <p class="digitando"><span id="frase">Desenvolvedor Full Stack Júnior</span></p>
+        <a class="hero-botao" href="#projetos">Ver meus projetos ↓</a>
     </header>
 
     <section class="card">
@@ -93,18 +87,43 @@
     </footer>
 
     <script>
+        // Frases digitadas no topo
+        (function () {
+            const frases = ['Desenvolvedor Full Stack Júnior', 'Criando soluções com IA',
+                'Do problema real ao sistema no ar'];
+            const alvo = document.getElementById('frase');
+            let i = 0, letras = frases[0].length, apagando = true;
+
+            function passo() {
+                letras += apagando ? -1 : 1;
+                alvo.textContent = frases[i].slice(0, letras);
+                let espera = apagando ? 35 : 70;
+
+                if (!apagando && letras === frases[i].length) {
+                    apagando = true;
+                    espera = 1800;
+                } else if (apagando && letras === 0) {
+                    apagando = false;
+                    i = (i + 1) % frases.length;
+                    espera = 300;
+                }
+                setTimeout(passo, espera);
+            }
+
+            setTimeout(passo, 2000);
+        })();
+
+        // Carrossel de projetos
         const cards = document.querySelectorAll('.stack .project-card');
         const total = cards.length;
         let atual = 0;
 
-        // Define quem fica na frente, à direita, à esquerda ou escondido
         function mostrar() {
             cards.forEach((card, i) => {
                 const distancia = (i - atual + total) % total;
-                const posicao = distancia === 0 ? '0' : distancia === 1 ? '1'
+                card.dataset.pos = distancia === 0 ? '0' : distancia === 1 ? '1'
                     : distancia === total - 1 ? '-1' : 'fora';
-                card.dataset.pos = posicao;
-                card.inert = distancia !== 0; // só o da frente é clicável
+                card.inert = distancia !== 0;
             });
             document.getElementById('contador').textContent = `${atual + 1} / ${total}`;
         }

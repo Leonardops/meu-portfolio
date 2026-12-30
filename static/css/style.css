@@ -386,3 +386,114 @@ footer {
     font-size: 20px;
     cursor: pointer;
 }
+
+/* Topo animado */
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 20px;
+}
+
+.hero>*:not(.luz) {
+    position: relative;
+    animation: surgir 0.9s ease both;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 8vw, 64px);
+    background: linear-gradient(90deg, #E5E7EB, #38BDF8, #818CF8, #E5E7EB);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: surgir 0.9s ease both, brilho 6s linear infinite;
+}
+
+.hero p.digitando {
+    font-size: clamp(14px, 4vw, 20px);
+    min-height: 2em;
+    margin: 10px 0 25px;
+}
+
+.digitando::after {
+    content: '|';
+    color: var(--accent);
+    animation: piscar 0.9s steps(1) infinite;
+}
+
+.hero-botao {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.hero-botao:hover {
+    background: var(--accent);
+    color: #020617;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+}
+
+.luz {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.luz-1 {
+    top: -120px;
+    left: 10%;
+    background: radial-gradient(circle, #38BDF8, transparent 70%);
+    animation: flutuar 9s ease-in-out infinite alternate;
+}
+
+.luz-2 {
+    bottom: -160px;
+    right: 10%;
+    background: radial-gradient(circle, #6366F1, transparent 70%);
+    animation: flutuar 12s ease-in-out infinite alternate-reverse;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+}
+
+@keyframes brilho {
+    to {
+        background-position: -300% 0;
+    }
+}
+
+@keyframes piscar {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes flutuar {
+    to {
+        transform: translate(120px, 60px) scale(1.25);
+    }
+}
+
+/* Para quem desativou animações no aparelho */
+@media (prefers-reduced-motion: reduce) {
+
+    .hero *,
+    .digitando::after {
+        animation: none !important;
+    }
+}
