@@ -4,16 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfólio</title>
+    <title>Leonardo Pires | Portfólio</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
-
     <nav class="navbar">
         <div class="nav-container">
             <span class="logo"></span>
-
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#projetos">Projetos</a></li>
@@ -24,101 +22,102 @@
 
     <header id="home" class="hero">
         <h1>Leonardo Pires</h1>
-        <p>Desenvolvedor em formação</p>
+        <p>Desenvolvedor Full Stack Júnior | Criando soluções com IA</p>
     </header>
 
     <section class="card">
-        <!-- <h2>Tecnologias</h2> -->
-
         <div class="tech-list">
-
-            <div class="tech">
-                <img src="{{ url_for('static', filename='images/Java.svg') }}" alt="Python">
-                <span>Java</span>
+            {% for nome, arquivo, classe in [
+            ('Java', 'Java', ''), ('Spring Boot', 'Spring', ''), ('Python', 'Python', ''),
+            ('Flask', 'Flask', 'tech-white'), ('JavaScript', 'JavaScript', ''),
+            ('React', 'React', ''), ('Vite', 'Vite', ''), ('Supabase', 'Supabase', ''),
+            ('Vercel', 'Vercel', 'tech-white'), ('HTML', 'HTML5', ''), ('CSS', 'CSS3', ''),
+            ('Git', 'Git', ''), ('GitHub', 'GitHub', 'tech-white'), ('Claude', 'Claude', '')
+            ] %}
+            <div class="tech {{ classe }}">
+                <img src="{{ url_for('static', filename='images/' ~ arquivo ~ '.svg') }}" alt="{{ nome }}">
+                <span>{{ nome }}</span>
             </div>
-            <div class="tech">
-                <img src="{{ url_for('static', filename='images/Spring.svg') }}" alt="Python">
-                <span>Spring Boot</span>
-            </div>
-            <div class="tech">
-                <img src="{{ url_for('static', filename='images/python.svg') }}" alt="Python">
-                <span>Python</span>
-            </div>
-            <div class="tech tech-white">
-                <img src="{{ url_for('static', filename='images/Flask.svg') }}" alt="Flask">
-                <span>Flask</span>
-            </div>
-
-            <div class="tech">
-                <img src="{{ url_for('static', filename='images/HTML5.svg') }}" alt="HTML">
-                <span>HTML</span>
-            </div>
-
-            <div class="tech">
-                <img src="{{ url_for('static', filename='images/CSS3.svg') }}" alt="CSS">
-                <span>CSS</span>
-            </div>
-
-            <div class="tech">
-                <img src="{{ url_for('static', filename='images/Git.svg') }}" alt="Git">
-                <span>Git</span>
-            </div>
-
-            <div class="tech tech-white">
-                <img src="{{ url_for('static', filename='images/GitHub.svg') }}" alt="GitHub">
-                <span>GitHub</span>
-            </div>
+            {% endfor %}
         </div>
-
     </section>
 
     <main class="container">
-
         <section id="sobre" class="card">
             <h2 class="section-title">Sobre mim</h2>
             <p>
-                Sou estudante de programação, com foco em desenvolvimento backend utilizando Java e Spring Boot. Este
-                portfólio foi desenvolvido com Python e Flask como parte da minha jornada de aprendizado, reunindo
-                projetos e experiências práticas para expandir meus conhecimentos em desenvolvimento web.
+                Sou formado em Análise e Desenvolvimento de Sistemas e sigo aprendendo todos os dias, em busca da
+                minha primeira oportunidade como desenvolvedor. Venho estudando por conta própria Engenharia de IA
+                e uso IA no desenvolvimento dos meus projetos. Tenho uma empresa de higienização de estofados, e
+                de uma necessidade real nasceu o Control Financy, feito com React, Supabase e o apoio do Claude.
+                Também me aprofundo em Java e Spring Boot.
             </p>
         </section>
 
         <section id="projetos" class="projects card">
             <h2 class="section-title">Projetos</h2>
-
-            <div class="projects-grid">
-
+            <div class="stack">
                 {% for projeto in projetos %}
                 <div class="project-card">
+                    <a href="{{ projeto.link }}" target="_blank" rel="noopener noreferrer">
+                        <img class="project-img" src="{{ url_for('static', filename='images/' ~ projeto.imagem) }}"
+                            alt="Tela do projeto {{ projeto.titulo }}">
+                    </a>
                     <h3>{{ projeto.titulo }}</h3>
                     <p>{{ projeto.descricao }}</p>
-                    <a href="{{ projeto.link }}" target="_blank">Ver projeto</a>
+                    <a href="{{ projeto.link }}" target="_blank" rel="noopener noreferrer">Ver projeto</a>
                 </div>
                 {% endfor %}
-
+            </div>
+            <div class="setas">
+                <button id="anterior" aria-label="Projeto anterior">←</button>
+                <span id="contador"></span>
+                <button id="proximo" aria-label="Próximo projeto">→</button>
             </div>
         </section>
 
         <section id="contato" class="card">
             <h2 class="section-title">Contato</h2>
-
             <p>Vamos conversar? Me encontre nos links abaixo 👇</p>
-
             <div class="contact-links">
                 <a href="https://github.com/Leonardops" target="_blank">GitHub</a>
                 <a href="https://linkedin.com/in/leonardopsvictor" target="_blank">LinkedIn</a>
                 <a href="https://mail.google.com/mail/?view=cm&to=leonardovps25@gmail.com&su=Contato pelo Portfólio"
                     target="_blank">Email</a>
             </div>
-
         </section>
-
     </main>
 
     <footer>
         <p>© 2026 - Leonardo Pires</p>
     </footer>
 
+    <script>
+        const cards = document.querySelectorAll('.stack .project-card');
+        const total = cards.length;
+        let atual = 0;
+
+        // Define quem fica na frente, à direita, à esquerda ou escondido
+        function mostrar() {
+            cards.forEach((card, i) => {
+                const distancia = (i - atual + total) % total;
+                const posicao = distancia === 0 ? '0' : distancia === 1 ? '1'
+                    : distancia === total - 1 ? '-1' : 'fora';
+                card.dataset.pos = posicao;
+                card.inert = distancia !== 0; // só o da frente é clicável
+            });
+            document.getElementById('contador').textContent = `${atual + 1} / ${total}`;
+        }
+
+        function mover(passo) {
+            atual = (atual + passo + total) % total;
+            mostrar();
+        }
+
+        document.getElementById('anterior').onclick = () => mover(-1);
+        document.getElementById('proximo').onclick = () => mover(1);
+        mostrar();
+    </script>
 </body>
 
 </html>

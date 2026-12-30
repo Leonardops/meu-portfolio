@@ -312,3 +312,77 @@ footer {
         font-size: 13px;
     }
 }
+
+/* Imagem dos cartões de projeto */
+.project-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    margin-bottom: 15px;
+}
+
+/* Carrossel em camadas */
+.stack {
+    display: grid;
+    justify-items: center;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.stack .project-card {
+    grid-area: 1 / 1;
+    width: 100%;
+    max-width: 420px;
+    background: #0F172A;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.45s ease;
+}
+
+.stack .project-card[data-pos="0"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    z-index: 3;
+}
+
+.stack .project-card[data-pos="1"] {
+    opacity: 0.35;
+    visibility: visible;
+    transform: translateX(35%) scale(0.85);
+    z-index: 2;
+}
+
+.stack .project-card[data-pos="-1"] {
+    opacity: 0.35;
+    visibility: visible;
+    transform: translateX(-35%) scale(0.85);
+    z-index: 1;
+}
+
+.stack .project-img {
+    object-fit: contain;
+    background: #020617;
+}
+
+.setas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.setas button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-size: 20px;
+    cursor: pointer;
+}
